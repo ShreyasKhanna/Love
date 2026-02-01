@@ -23,17 +23,10 @@
       text-align: center;
       box-shadow: 0 20px 40px rgba(0,0,0,0.2);
       max-width: 350px;
-      position: relative;
     }
 
-    h1 {
-      color: #ff4d88;
-    }
-
-    p {
-      color: #444;
-      font-size: 18px;
-    }
+    h1 { color: #ff4d88; }
+    p { color: #444; font-size: 18px; }
 
     img {
       width: 200px;
@@ -63,7 +56,8 @@
     .no {
       background: #999;
       color: white;
-      position: absolute;
+      position: fixed; /* IMPORTANT */
+      z-index: 999;
     }
   </style>
 </head>
@@ -74,7 +68,7 @@
     <h1>Hey Mansi Tomar 💖</h1>
     <p>Will you be my Valentine, again and forever?</p>
 
-    <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3B3YXFlMjY3eGIyenFnYm8xd282ajZkeWFmdDdwNGt4OGVsbGN6bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1FkCqpyObTuo0/giphy.gif" />
+    <img src="https://media4.giphy.com/media/1FkCqpyObTuo0/giphy.gif" />
 
     <div>
       <button class="yes" onclick="goYes()">Yes 💕</button>
@@ -95,27 +89,30 @@
   </div>
 
   <script>
-    let caughtCount = 0;
     const noBtn = document.getElementById("noBtn");
+    let caught = 0;
 
-    function runAway() {
-      const x = Math.random() * (window.innerWidth - 100);
-      const y = Math.random() * (window.innerHeight - 100);
+    function moveButton() {
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
       noBtn.style.left = x + "px";
       noBtn.style.top = y + "px";
     }
 
-    // Runs away when hovered (almost impossible to click)
-    noBtn.addEventListener("mouseover", runAway);
+    // Runs away when mouse gets close
+    noBtn.addEventListener("mouseenter", moveButton);
 
-    // If somehow clicked…
+    // If somehow clicked
     noBtn.addEventListener("click", () => {
-      caughtCount++;
-
-      if (caughtCount >= 3) {
-        goYes(); // surrender 💖
+      caught++;
+      if (caught >= 3) {
+        goYes(); // finally gives up 💕
       } else {
-        runAway();
+        moveButton();
       }
     });
 
