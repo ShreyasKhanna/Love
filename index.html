@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive;
+      background: linear-gradient(135deg, #ff9acb, #ffc0da);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff0f6;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 350px;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d88;
+    }
+
+    p {
+      color: #444;
+      font-size: 18px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 20px;
+      margin: 15px 0;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .yes {
+      background: #ff4d88;
+      color: white;
+    }
+
+    .no {
+      background: #999;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="page1">
+    <h1>Hey Mansi Tomar 💖</h1>
+    <p>Will you be my Valentine, again and forever?</p>
+
+    <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExa3B3YXFlMjY3eGIyenFnYm8xd282ajZkeWFmdDdwNGt4OGVsbGN6bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1FkCqpyObTuo0/giphy.gif" />
+
+    <div>
+      <button class="yes" onclick="goYes()">Yes 💕</button>
+      <button class="no" id="noBtn">No 😒</button>
+    </div>
+  </div>
+
+  <div class="card" id="page2" style="display:none;">
+    <h1>OFCOURSE YOU WILL, MY DEAR</h1>
+    <p>
+      Thank you for being my Valentine.<br>
+      I’m always the luckiest man alive.<br>
+      Thank you my wife for loving me more and being THAT hot and pretty.
+    </p>
+
+    <img src="https://media.giphy.com/media/KztT2c4u8mYYUiMKdJ/giphy.gif" />
+    <p>To us, my love &lt;3</p>
+  </div>
+
+  <script>
+    let caughtCount = 0;
+    const noBtn = document.getElementById("noBtn");
+
+    function runAway() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Runs away when hovered (almost impossible to click)
+    noBtn.addEventListener("mouseover", runAway);
+
+    // If somehow clicked…
+    noBtn.addEventListener("click", () => {
+      caughtCount++;
+
+      if (caughtCount >= 3) {
+        goYes(); // surrender 💖
+      } else {
+        runAway();
+      }
+    });
+
+    function goYes() {
+      document.getElementById("page1").style.display = "none";
+      document.getElementById("page2").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
